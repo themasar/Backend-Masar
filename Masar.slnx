@@ -1,0 +1,12 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Masar.API/Masar.API.csproj" />
+    <Project Path="src/Masar.SharedKernel/Masar.SharedKernel.csproj" />
+  </Folder>
+  <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Identity/">
+    <Project Path="src/Modules/Identity/Masar.Identity.Application/Masar.Identity.Application.csproj" />
+    <Project Path="src/Modules/Identity/Masar.Identity.Domain/Masar.Identity.Domain.csproj" />
+    <Project Path="src/Modules/Identity/Masar.Identity.Infrastructure/Masar.Identity.Infrastructure.csproj" />
+  </Folder>
+</Solution>
