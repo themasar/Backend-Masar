@@ -17,7 +17,7 @@ namespace Masar.API.Services
             get
             {
                 var userId = _httpContextAccessor.HttpContext?
-                    .User?.FindFirstValue(ClaimTypes.NameIdentifier);
+                    .User?.FindFirstValue("sub");
 
                 return Guid.TryParse(userId, out var id) ? id : null;
             }
