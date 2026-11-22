@@ -28,5 +28,10 @@ namespace Masar.Identity.Domain.Entities
             Error.Conflict(
                 "UserProfile.AlreadyExists",
                 "User profile already exists.");
+
+        public static readonly Error UserProfileNotFound =
+            Error.NotFound(
+                "UserProfile.NotFound",
+                "User profile was not found.");
     }
 }
