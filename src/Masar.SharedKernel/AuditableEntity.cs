@@ -14,7 +14,7 @@
 
         public Guid? CreatedBy { get; set; }
 
-        public DateTimeOffset LastModifiedUtc { get; set; }
+        public DateTimeOffset? LastModifiedUtc { get; set; }
 
         public Guid? LastModifiedBy { get; set; }
     }
