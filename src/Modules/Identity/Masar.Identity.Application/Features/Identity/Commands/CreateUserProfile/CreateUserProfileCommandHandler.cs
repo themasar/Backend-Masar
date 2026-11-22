@@ -5,6 +5,7 @@ using Masar.SharedKernel.Results;
 using MediatR;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
+using Masar.Identity.Application.Features.Identity.Mappers;
 
 namespace Masar.Identity.Application.Features.Identity.Commands.CreateUserProfile
 {
@@ -64,13 +65,7 @@ namespace Masar.Identity.Application.Features.Identity.Commands.CreateUserProfil
                 "User profile created successfully. Id: {UserProfileId}",
                 userProfile.Id);
 
-            return new UserProfileDto
-            {
-                UserProfileId = userProfile.Id,
-                FirstName = userProfile.FirstName,
-                LastName = userProfile.LastName,
-                DateOfBirth = userProfile.DateOfBirth
-            };
+            return userProfile.ToDto();
         }
     }
 }
