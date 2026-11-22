@@ -23,5 +23,10 @@ namespace Masar.Identity.Domain.Entities
             Error.Validation(
                 "UserProfile.DateOfBirth.Invalid",
                 "Date of birth cannot be in the future.");
+
+        public static readonly Error UserProfileAlreadyExists =
+            Error.Conflict(
+                "UserProfile.AlreadyExists",
+                "User profile already exists.");
     }
 }
