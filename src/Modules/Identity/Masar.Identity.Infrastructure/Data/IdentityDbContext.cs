@@ -1,4 +1,5 @@
-﻿using Masar.Identity.Domain.Entities;
+﻿using Masar.Identity.Application.Common.Interfaces;
+using Masar.Identity.Domain.Entities;
 using Masar.SharedKernel;
 using MediatR;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +10,7 @@ namespace Masar.Identity.Infrastructure.Data
     public class IdentityDbContext(
     DbContextOptions<IdentityDbContext> options,
     IMediator mediator)
-    : DbContext(options)
+    : DbContext(options), IIdentityDbContext
     {
         public DbSet<UserProfile> UserProfiles => Set<UserProfile>();
 
