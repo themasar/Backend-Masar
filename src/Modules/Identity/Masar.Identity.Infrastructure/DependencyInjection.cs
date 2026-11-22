@@ -1,5 +1,6 @@
 ﻿using Masar.Identity.Application.Common.Interfaces;
 using Masar.Identity.Infrastructure.Data;
+using Masar.Identity.Infrastructure.Data.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -16,11 +17,17 @@ namespace Masar.Identity.Infrastructure
 
             ArgumentNullException.ThrowIfNull(connectionString);
 
-            services.AddDbContext<IdentityDbContext>(options =>
+            services.AddSingleton(TimeProvider.System);
+
+            services.AddScoped<AuditableEntityInterceptor>();
+
+            services.AddDbContext<IdentityDbContext>((provider, options) =>
             {
                 options
                     .UseNpgsql(connectionString)
-                    .UseSnakeCaseNamingConvention();
+                    .UseSnakeCaseNamingConvention()
+                    .AddInterceptors(
+                        provider.GetRequiredService<AuditableEntityInterceptor>());
             });
 
             services.AddScoped<IIdentityDbContext>(
