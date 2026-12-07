@@ -5,6 +5,7 @@
   </Folder>
   <Folder Name="/src/Modules/" />
   <Folder Name="/src/Modules/Assessment/">
+    <Project Path="Masar.Assessment.Application/Masar.Assessment.Application.csproj" Id="c38e04ad-feac-4a44-b279-df59a08e0a7a" />
     <Project Path="Masar.Assessment.Domain/Masar.Assessment.Domain.csproj" Id="05574929-802a-43a9-abef-7cd5133200f4" />
   </Folder>
   <Folder Name="/src/Modules/Identity/">
