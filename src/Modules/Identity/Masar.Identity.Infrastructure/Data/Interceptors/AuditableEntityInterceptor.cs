@@ -1,5 +1,6 @@
 ﻿using Masar.Identity.Application.Common.Interfaces;
 using Masar.SharedKernel;
+using Masar.SharedKernel.Abstractions.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 

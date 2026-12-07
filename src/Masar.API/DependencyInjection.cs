@@ -4,6 +4,7 @@ using Masar.API.Services;
 using Masar.Identity.Application;
 using Masar.Identity.Application.Common.Interfaces;
 using Masar.Identity.Infrastructure;
+using Masar.SharedKernel.Abstractions.Interfaces;
 
 namespace Masar.API
 {

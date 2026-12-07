@@ -6,6 +6,7 @@ using MediatR;
 using Microsoft.Extensions.Logging;
 using Microsoft.EntityFrameworkCore;
 using Masar.Identity.Application.Features.Identity.Mappers;
+using Masar.SharedKernel.Abstractions.Interfaces;
 
 namespace Masar.Identity.Application.Features.Identity.Commands.CreateUserProfile
 {

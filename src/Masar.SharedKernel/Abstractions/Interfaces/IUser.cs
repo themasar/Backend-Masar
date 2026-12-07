@@ -1,4 +1,4 @@
-﻿namespace Masar.Identity.Application.Common.Interfaces
+﻿namespace Masar.SharedKernel.Abstractions.Interfaces
 {
     public interface IUser
     {

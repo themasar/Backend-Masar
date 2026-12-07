@@ -1,4 +1,4 @@
-﻿using Masar.Identity.Application.Common.Interfaces;
+﻿using Masar.SharedKernel.Abstractions.Interfaces;
 using System.Security.Claims;
 
 namespace Masar.API.Services

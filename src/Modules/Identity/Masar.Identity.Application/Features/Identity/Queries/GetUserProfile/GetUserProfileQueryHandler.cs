@@ -1,6 +1,7 @@
 ﻿using Masar.Identity.Application.Common.Interfaces;
 using Masar.Identity.Application.Features.Identity.Dtos;
 using Masar.Identity.Application.Features.Identity.Mappers;
+using Masar.SharedKernel.Abstractions.Interfaces;
 using Masar.SharedKernel.Results;
 using MediatR;
 using Microsoft.EntityFrameworkCore;

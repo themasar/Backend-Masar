@@ -1,4 +1,5 @@
 ﻿using Masar.Identity.Application.Common.Interfaces;
+using Masar.SharedKernel.Abstractions.Interfaces;
 using MediatR.Pipeline;
 using Microsoft.Extensions.Logging;
 
