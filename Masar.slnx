@@ -4,6 +4,9 @@
     <Project Path="src/Masar.SharedKernel/Masar.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Assessment/">
+    <Project Path="Masar.Assessment.Domain/Masar.Assessment.Domain.csproj" Id="05574929-802a-43a9-abef-7cd5133200f4" />
+  </Folder>
   <Folder Name="/src/Modules/Identity/">
     <Project Path="src/Modules/Identity/Masar.Identity.Application/Masar.Identity.Application.csproj" />
     <Project Path="src/Modules/Identity/Masar.Identity.Domain/Masar.Identity.Domain.csproj" />
