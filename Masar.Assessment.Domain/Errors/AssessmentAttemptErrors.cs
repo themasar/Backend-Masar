@@ -6,17 +6,22 @@ namespace Masar.Assessment.Domain.Errors
     {
         public static readonly Error UserProfileIdRequired =
             Error.Validation(
-                "UserTrackSelection.UserProfileId.Required",
+                "AssessmentAttempt.UserProfileId.Required",
                 "User profile ID is required.");
 
-        public static readonly Error TrackSpecializationIdRequired =
+        public static readonly Error AssessmentTypeInvalid =
             Error.Validation(
-                "UserTrackSelection.TrackSpecializationId.Required",
-                "Track specialization ID is required.");
+                "AssessmentAttempt.AssessmentType.Invalid",
+                "Assessment type is invalid.");
 
-        public static readonly Error PersonalityAssessmentAttemptIdRequired =
+        public static readonly Error AnswersRequired =
             Error.Validation(
-                "UserTrackSelection.PersonalityAssessmentAttemptId.Required",
-                "Personality assessment attempt ID is required.");
+                "AssessmentAttempt.Answers.Required",
+                "Assessment answers are required.");
+
+        public static readonly Error ResultRequired =
+            Error.Validation(
+                "AssessmentAttempt.Result.Required",
+                "Assessment result is required.");
     }
 }
