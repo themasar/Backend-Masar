@@ -1,26 +1,11 @@
-using Masar.API.Services;
-using Masar.Identity.Application.Common.Interfaces;
-using Masar.Identity.Infrastructure;
-using Masar.Identity.Infrastructure.Data;
+using Masar.API;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
+using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Add services to the container.
-// Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
-builder.Services.AddOpenApi();
-builder.Services.AddIdentityInfrastructure(builder.Configuration);
-builder.Services.AddMediatR(cfg =>
-{
-    cfg.RegisterServicesFromAssembly(
-        typeof(IdentityDbContext).Assembly);
-});
-
-#region Temp Services
-builder.Services.AddHttpContextAccessor();
-builder.Services.AddScoped<IUser, CurrentUser>();
-#endregion
+builder.Services.AddPresentation(builder.Configuration);
 
 var supabaseIssuer = builder.Configuration["Authentication:Supabase:Issuer"]!;
 var supabaseAudience = builder.Configuration["Authentication:Supabase:Audience"]!;
@@ -55,17 +40,18 @@ builder.Services.AddAuthorization();
 
 var app = builder.Build();
 
-// Configure the HTTP request pipeline.
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
+    app.MapScalarApiReference();
 }
 
 app.UseHttpsRedirection();
+
 app.UseAuthentication();
 app.UseAuthorization();
 
-
+app.MapControllers();
 
 app.Run();
 
