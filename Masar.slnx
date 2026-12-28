@@ -7,6 +7,7 @@
   <Folder Name="/src/Modules/Assessment/">
     <Project Path="Masar.Assessment.Application/Masar.Assessment.Application.csproj" Id="c38e04ad-feac-4a44-b279-df59a08e0a7a" />
     <Project Path="Masar.Assessment.Domain/Masar.Assessment.Domain.csproj" Id="05574929-802a-43a9-abef-7cd5133200f4" />
+    <Project Path="Masar.Assessment.Infrastructure/Masar.Assessment.Infrastructure.csproj" Id="35e93467-09f4-43b5-befe-fa270e8de907" />
   </Folder>
   <Folder Name="/src/Modules/Identity/">
     <Project Path="src/Modules/Identity/Masar.Identity.Application/Masar.Identity.Application.csproj" />
