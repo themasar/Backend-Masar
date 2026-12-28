@@ -8,7 +8,8 @@ namespace Masar.Assessment.Application.AssessmentAttempts.Commands.CreateAssessm
 {
     public sealed class CreateAssessmentAttemptCommandHandler(
     IAssessmentDbContext context,
-    IUser user)
+    IUser user,
+    IUserProfileQuery userProfileQuery)
     : IRequestHandler<CreateAssessmentAttemptCommand, Result<Guid>>
     {
         public async Task<Result<Guid>> Handle(
@@ -18,8 +19,17 @@ namespace Masar.Assessment.Application.AssessmentAttempts.Commands.CreateAssessm
             if (user.Id is null)
                 return Error.Unauthorized();
 
-            var assessmentAttempt = AssessmentAttempt.Create(
+            var userProfileId = await userProfileQuery.GetUserProfileIdAsync(
                 user.Id.Value,
+                cancellationToken);
+
+            if (userProfileId is null)
+                return Error.NotFound(
+                    "UserProfile.NotFound",
+                    "User profile was not found.");
+
+            var assessmentAttempt = AssessmentAttempt.Create(
+                userProfileId.Value,
                 request.AssessmentType,
                 request.Answers,
                 request.Result);
