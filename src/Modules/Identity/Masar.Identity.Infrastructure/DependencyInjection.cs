@@ -1,6 +1,8 @@
 ﻿using Masar.Identity.Application.Common.Interfaces;
 using Masar.Identity.Infrastructure.Data;
 using Masar.Identity.Infrastructure.Data.Interceptors;
+using Masar.Identity.Infrastructure.Services;
+using Masar.SharedKernel.Abstractions.Interfaces;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -33,6 +35,7 @@ namespace Masar.Identity.Infrastructure
             services.AddScoped<IIdentityDbContext>(
                 provider => provider.GetRequiredService<IdentityDbContext>());
 
+            services.AddScoped<IUserProfileQuery, UserProfileQuery>();
             return services;
         }
     }
