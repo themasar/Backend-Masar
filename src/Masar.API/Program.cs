@@ -2,11 +2,13 @@ using Masar.API;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.IdentityModel.Tokens;
 using Scalar.AspNetCore;
+using Masar.Assessment.Application;
 using Masar.Assessment.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddPresentation(builder.Configuration);
+builder.Services.AddAssessmentApplication();
 builder.Services.AddAssessmentInfrastructure(builder.Configuration);
 
 var supabaseIssuer = builder.Configuration["Authentication:Supabase:Issuer"]!;
