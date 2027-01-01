@@ -9,13 +9,17 @@
   <ItemGroup>
     <PackageReference Include="EFCore.NamingConventions" Version="11.0.0" />
     <PackageReference Include="Microsoft.EntityFrameworkCore" Version="11.0.0" />
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Npgsql.EntityFrameworkCore.PostgreSQL" Version="11.0.0" />
   </ItemGroup>
 
   <ItemGroup>
     <ProjectReference Include="..\Masar.Assessment.Application\Masar.Assessment.Application.csproj" />
     <ProjectReference Include="..\Masar.Assessment.Domain\Masar.Assessment.Domain.csproj" />
-    <ProjectReference Include="..\src\Masar.SharedKernel\Masar.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Masar.SharedKernel\Masar.SharedKernel.csproj" />
   </ItemGroup>
 
 </Project>

@@ -13,9 +13,9 @@ namespace Masar.Assessment.Infrastructure
             this IServiceCollection services,
             IConfiguration configuration)
         {
-            var connectionString = configuration.GetConnectionString("DefaultConnection")
+            var connectionString = configuration.GetConnectionString("MasarDatabase")
                 ?? throw new InvalidOperationException(
-                    "Connection string 'DefaultConnection' was not found.");
+                    "Connection string 'MasarDatabase' was not found.");
 
             services.AddScoped<AuditableEntityInterceptor>();
 

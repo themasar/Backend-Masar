@@ -7,7 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\src\Masar.SharedKernel\Masar.SharedKernel.csproj" />
+    <ProjectReference Include="..\..\..\Masar.SharedKernel\Masar.SharedKernel.csproj" />
   </ItemGroup>
 
 </Project>

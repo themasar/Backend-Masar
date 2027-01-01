@@ -17,6 +17,7 @@
   </ItemGroup>
 
   <ItemGroup>
+	  <ProjectReference Include="..\Modules\Assessment\Masar.Assessment.Infrastructure\Masar.Assessment.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Identity\Masar.Identity.Infrastructure\Masar.Identity.Infrastructure.csproj" />
   </ItemGroup>
 

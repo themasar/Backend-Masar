@@ -10,7 +10,7 @@ namespace Masar.Assessment.Infrastructure.Data
     {
         public DbSet<AssessmentAttempt> AssessmentAttempts => Set<AssessmentAttempt>();
 
-        public DbSet<UserTrackSelection> UserTrackSelections => Set<UserTrackSelection>();
+        //public DbSet<UserTrackSelection> UserTrackSelections => Set<UserTrackSelection>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
