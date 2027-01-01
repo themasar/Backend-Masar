@@ -1,4 +1,4 @@
-﻿using Masar.Assessment.Application.Common.Interfaces;
+using Masar.Assessment.Application.Common.Interfaces;
 using Masar.Assessment.Domain.Entities;
 using Microsoft.EntityFrameworkCore;
 
@@ -9,8 +9,7 @@ namespace Masar.Assessment.Infrastructure.Data
      : DbContext(options), IAssessmentDbContext
     {
         public DbSet<AssessmentAttempt> AssessmentAttempts => Set<AssessmentAttempt>();
-
-        //public DbSet<UserTrackSelection> UserTrackSelections => Set<UserTrackSelection>();
+        public DbSet<UserTrackSelection> UserTrackSelections => Set<UserTrackSelection>();
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
