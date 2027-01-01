@@ -14,4 +14,9 @@
     <Project Path="src/Modules/Identity/Masar.Identity.Domain/Masar.Identity.Domain.csproj" />
     <Project Path="src/Modules/Identity/Masar.Identity.Infrastructure/Masar.Identity.Infrastructure.csproj" />
   </Folder>
+  <Folder Name="/src/Modules/Learning/">
+    <Project Path="src/Modules/Learning/Masar.Learning.Application/Masar.Learning.Application.csproj" />
+    <Project Path="src/Modules/Learning/Masar.Learning.Domain/Masar.Learning.Domain.csproj" />
+    <Project Path="src/Modules/Learning/Masar.Learning.Infrastructure/Masar.Learning.Infrastructure.csproj" />
+  </Folder>
 </Solution>
