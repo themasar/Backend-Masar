@@ -1,24 +1,14 @@
-﻿<Project Sdk="Microsoft.NET.Sdk.Web">
-
-  <PropertyGroup>
-    <TargetFramework>net11.0</TargetFramework>
-    <Nullable>enable</Nullable>
-    <ImplicitUsings>enable</ImplicitUsings>
-  </PropertyGroup>
-
+<Project Sdk="Microsoft.NET.Sdk.Web">
+  <PropertyGroup><TargetFramework>net11.0</TargetFramework><Nullable>enable</Nullable><ImplicitUsings>enable</ImplicitUsings></PropertyGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="11.0.0" />
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
-    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0">
-      <PrivateAssets>all</PrivateAssets>
-      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
-    </PackageReference>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="11.0.0"><PrivateAssets>all</PrivateAssets><IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets></PackageReference>
     <PackageReference Include="Scalar.AspNetCore" Version="3.1.1" />
   </ItemGroup>
-
   <ItemGroup>
-	  <ProjectReference Include="..\Modules\Assessment\Masar.Assessment.Infrastructure\Masar.Assessment.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Assessment\Masar.Assessment.Infrastructure\Masar.Assessment.Infrastructure.csproj" />
     <ProjectReference Include="..\Modules\Identity\Masar.Identity.Infrastructure\Masar.Identity.Infrastructure.csproj" />
+    <ProjectReference Include="..\Modules\Learning\Masar.Learning.Infrastructure\Masar.Learning.Infrastructure.csproj" />
   </ItemGroup>
-
 </Project>
