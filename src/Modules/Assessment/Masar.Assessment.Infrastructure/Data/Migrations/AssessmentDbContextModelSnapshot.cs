@@ -17,7 +17,7 @@ partial class AssessmentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20261228154843_InitialAssessment";
+    public override string LastMigrationId => "20270101143908_AddUserTrackSelection";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -79,6 +79,67 @@ partial class AssessmentDbContextModelSnapshot : ModelSnapshot
                     .HasDatabaseName("ix_assessment_attempts_user_profile_id_assessment_type");
 
                 b.ToTable("assessment_attempts");
+            });
+
+        modelBuilder.Entity("Masar.Assessment.Domain.Entities.UserTrackSelection", b =>
+            {
+                b.Property<Guid>("Id")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("uuid")
+                    .HasColumnName("id");
+
+                b.Property<DateTimeOffset>("CreatedAtUtc")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("created_at_utc");
+
+                b.Property<Guid?>("CreatedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("created_by");
+
+                b.Property<Guid?>("LastModifiedBy")
+                    .HasColumnType("uuid")
+                    .HasColumnName("last_modified_by");
+
+                b.Property<DateTimeOffset?>("LastModifiedUtc")
+                    .HasColumnType("timestamp with time zone")
+                    .HasColumnName("last_modified_utc");
+
+                b.Property<Guid>("PersonalityAssessmentAttemptId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("personality_assessment_attempt_id");
+
+                b.Property<Guid>("TrackSpecializationId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("track_specialization_id");
+
+                b.Property<Guid>("UserProfileId")
+                    .HasColumnType("uuid")
+                    .HasColumnName("user_profile_id");
+
+                b.HasKey("Id")
+                    .HasName("pk_user_track_selections");
+
+                b.HasIndex("PersonalityAssessmentAttemptId")
+                    .HasDatabaseName("ix_user_track_selections_personality_assessment_attempt_id");
+
+                b.HasIndex("TrackSpecializationId")
+                    .HasDatabaseName("ix_user_track_selections_track_specialization_id");
+
+                b.HasIndex("UserProfileId")
+                    .IsUnique()
+                    .HasDatabaseName("ix_user_track_selections_user_profile_id");
+
+                b.ToTable("user_track_selections");
+            });
+
+        modelBuilder.Entity("Masar.Assessment.Domain.Entities.UserTrackSelection", b =>
+            {
+                b.HasOne("Masar.Assessment.Domain.Entities.AssessmentAttempt", null)
+                    .WithMany()
+                    .HasForeignKey("PersonalityAssessmentAttemptId")
+                    .OnDelete(DeleteBehavior.Restrict)
+                    .IsRequired()
+                    .HasConstraintName("fk_user_track_selections_assessment_attempts_personality_asses");
             });
 #pragma warning restore 612, 618
     }
