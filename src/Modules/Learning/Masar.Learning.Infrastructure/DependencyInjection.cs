@@ -1,6 +1,6 @@
-using Masar.Assessment.Infrastructure.Data.Interceptors;
 using Masar.Learning.Application.Common.Interfaces;
 using Masar.Learning.Infrastructure.Data;
+using Masar.Learning.Infrastructure.Data.Interceptors;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -17,12 +17,15 @@ public static class DependencyInjection
             ?? throw new InvalidOperationException(
                 "Connection string 'MasarDatabase' was not found.");
 
+        services.AddScoped<LearningAuditableEntityInterceptor>();
+
         services.AddDbContext<LearningDbContext>((serviceProvider, options) =>
         {
-            options.UseNpgsql(connectionString)
+            options.UseNpgsql(connectionString, npgsql =>
+                    npgsql.MigrationsHistoryTable("__LearningMigrationsHistory"))
                 .UseSnakeCaseNamingConvention()
                 .AddInterceptors(
-                    serviceProvider.GetRequiredService<AuditableEntityInterceptor>());
+                    serviceProvider.GetRequiredService<LearningAuditableEntityInterceptor>());
         });
 
         services.AddScoped<ILearningDbContext>(
