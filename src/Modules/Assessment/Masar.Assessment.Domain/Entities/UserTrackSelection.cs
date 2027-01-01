@@ -1,4 +1,4 @@
-﻿using Masar.Assessment.Domain.Errors;
+using Masar.Assessment.Domain.Errors;
 using Masar.SharedKernel;
 using Masar.SharedKernel.Results;
 
@@ -9,6 +9,7 @@ namespace Masar.Assessment.Domain.Entities
         public Guid UserProfileId { get; private set; }
         public Guid TrackSpecializationId { get; private set; }
         public Guid PersonalityAssessmentAttemptId { get; private set; }
+        public bool IsCurrent { get; private set; } = true;
 
         private UserTrackSelection() { }
 
@@ -20,6 +21,11 @@ namespace Masar.Assessment.Domain.Entities
             UserProfileId = userProfileId;
             TrackSpecializationId = trackSpecializationId;
             PersonalityAssessmentAttemptId = personalityAssessmentAttemptId;
+        }
+
+        public void MarkAsReplaced()
+        {
+            IsCurrent = false;
         }
 
         public static Result<UserTrackSelection> Create(
