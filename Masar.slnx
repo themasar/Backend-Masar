@@ -4,6 +4,11 @@
     <Project Path="src/Masar.SharedKernel/Masar.SharedKernel.csproj" />
   </Folder>
   <Folder Name="/src/Modules/" />
+  <Folder Name="/src/Modules/Assessment/">
+    <Project Path="src/Modules/Assessment/Masar.Assessment.Application/Masar.Assessment.Application.csproj" />
+    <Project Path="src/Modules/Assessment/Masar.Assessment.Domain/Masar.Assessment.Domain.csproj" />
+    <Project Path="src/Modules/Assessment/Masar.Assessment.Infrastructure/Masar.Assessment.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Modules/Identity/">
     <Project Path="src/Modules/Identity/Masar.Identity.Application/Masar.Identity.Application.csproj" />
     <Project Path="src/Modules/Identity/Masar.Identity.Domain/Masar.Identity.Domain.csproj" />
