@@ -13,8 +13,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace Masar.Assessment.Infrastructure.Data.Migrations;
 
 [DbContext(typeof(AssessmentDbContext))]
-[Migration("20270101143908_AddUserTrackSelection")]
-partial class _20270101143908_AddUserTrackSelection
+[Migration("20270101144358_AddUserTrackSelection")]
+partial class _20270101144358_AddUserTrackSelection
 {
     /// <inheritdoc />
     protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -94,6 +94,12 @@ partial class _20270101143908_AddUserTrackSelection
                     .HasColumnType("uuid")
                     .HasColumnName("created_by");
 
+                b.Property<bool>("IsCurrent")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("is_current");
+
                 b.Property<Guid?>("LastModifiedBy")
                     .HasColumnType("uuid")
                     .HasColumnName("last_modified_by");
@@ -125,7 +131,8 @@ partial class _20270101143908_AddUserTrackSelection
 
                 b.HasIndex("UserProfileId")
                     .IsUnique()
-                    .HasDatabaseName("ix_user_track_selections_user_profile_id");
+                    .HasDatabaseName("ix_user_track_selections_user_profile_id")
+                    .HasFilter("is_current = true");
 
                 b.ToTable("user_track_selections");
             });

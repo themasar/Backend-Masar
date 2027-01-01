@@ -6,7 +6,7 @@ using Microsoft.EntityFrameworkCore.Migrations;
 namespace Masar.Assessment.Infrastructure.Data.Migrations;
 
 /// <inheritdoc />
-public partial class _20270101143908_AddUserTrackSelection : Migration
+public partial class _20270101144358_AddUserTrackSelection : Migration
 {
     /// <inheritdoc />
     protected override void Up(MigrationBuilder migrationBuilder)
@@ -19,6 +19,7 @@ public partial class _20270101143908_AddUserTrackSelection : Migration
                 user_profile_id = table.Column<Guid>(type: "uuid", nullable: false),
                 track_specialization_id = table.Column<Guid>(type: "uuid", nullable: false),
                 personality_assessment_attempt_id = table.Column<Guid>(type: "uuid", nullable: false),
+                is_current = table.Column<bool>(type: "boolean", nullable: false, defaultValue: true),
                 created_at_utc = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: false),
                 created_by = table.Column<Guid>(type: "uuid", nullable: true),
                 last_modified_utc = table.Column<DateTimeOffset>(type: "timestamp with time zone", nullable: true),
@@ -49,7 +50,8 @@ public partial class _20270101143908_AddUserTrackSelection : Migration
             name: "ix_user_track_selections_user_profile_id",
             table: "user_track_selections",
             column: "user_profile_id",
-            unique: true);
+            unique: true,
+            filter: "is_current = true");
     }
 
     /// <inheritdoc />

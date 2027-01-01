@@ -17,7 +17,7 @@ partial class AssessmentDbContextModelSnapshot : ModelSnapshot
     // If you encounter a merge conflict in the line below, it means you need to
     // discard one of the migration branches and recreate its migrations on top of
     // the other branch. See https://aka.ms/efcore-docs-migrations-conflicts for more info.
-    public override string LastMigrationId => "20270101143908_AddUserTrackSelection";
+    public override string LastMigrationId => "20270101144358_AddUserTrackSelection";
 
     protected override void BuildModel(ModelBuilder modelBuilder)
     {
@@ -96,6 +96,12 @@ partial class AssessmentDbContextModelSnapshot : ModelSnapshot
                     .HasColumnType("uuid")
                     .HasColumnName("created_by");
 
+                b.Property<bool>("IsCurrent")
+                    .ValueGeneratedOnAdd()
+                    .HasColumnType("boolean")
+                    .HasDefaultValue(true)
+                    .HasColumnName("is_current");
+
                 b.Property<Guid?>("LastModifiedBy")
                     .HasColumnType("uuid")
                     .HasColumnName("last_modified_by");
@@ -127,7 +133,8 @@ partial class AssessmentDbContextModelSnapshot : ModelSnapshot
 
                 b.HasIndex("UserProfileId")
                     .IsUnique()
-                    .HasDatabaseName("ix_user_track_selections_user_profile_id");
+                    .HasDatabaseName("ix_user_track_selections_user_profile_id")
+                    .HasFilter("is_current = true");
 
                 b.ToTable("user_track_selections");
             });
