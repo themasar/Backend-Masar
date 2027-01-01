@@ -22,9 +22,14 @@ namespace Masar.Assessment.Infrastructure.Data.Configurations
             builder.Property(x => x.PersonalityAssessmentAttemptId)
                 .IsRequired();
 
-            // A user has one current track selection.
+            builder.Property(x => x.IsCurrent)
+                .IsRequired()
+                .HasDefaultValue(true);
+
+            // A user can have multiple historical selections, but only one current selection.
             builder.HasIndex(x => x.UserProfileId)
-                .IsUnique();
+                .IsUnique()
+                .HasFilter("is_current = true");
 
             builder.HasIndex(x => x.TrackSpecializationId);
 
